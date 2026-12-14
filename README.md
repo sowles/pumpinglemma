@@ -2,6 +2,15 @@
 
 Lean 4 + Mathlib workspace for graph theory, aimed at planar graphs.
 
+Layout, split so the mathematics and the verified algorithm can go to
+different homes (Mathlib or Tau Ceti for theorems, CSLib for algorithms):
+
+| File | Contents | Depends on |
+| --- | --- | --- |
+| `Map.lean` | `Map`, `numOrbits`, `Map.Planar`: the definitions | Mathlib |
+| `NonPlanar.lean` | face-degree bound, `K5_not_planar`, `K33_not_planar` | `Map` |
+| `Planar.lean` | `Cert`, `check`, `planar_of_check`: the certificate checker | `Map` |
+
 ## Planarity by certificate (`Pumpinglemma/Planar.lean`)
 
 A planar embedding is certified by a rotation system on darts (half-edges):

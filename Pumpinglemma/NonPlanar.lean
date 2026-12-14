@@ -1,4 +1,4 @@
-import Pumpinglemma.Planar
+import Pumpinglemma.Map
 
 set_option linter.style.header false
 
