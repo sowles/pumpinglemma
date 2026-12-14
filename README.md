@@ -23,8 +23,23 @@ example : cube.Planar := planar_of_check cube (by decide)
 `scripts/cert.py` turns a rotation system (vertex → neighbours in cyclic
 order, the shape NetworkX's `check_planarity` returns) into a `Cert`.
 
-Not yet done: non-planarity of K5 and K3,3 (the face-degree bound), the
-link between `Map` and Mathlib's `SimpleGraph`, and Kuratowski's theorem.
+## Non-planarity (`Pumpinglemma/NonPlanar.lean`)
+
+The face-degree bound: in a simple connected map every face has at least
+three darts, so `3 F ≤ 2 E`, and with Euler's formula `E ≤ 3 V - 6`; a
+bipartite map has faces of at least four darts and `E ≤ 2 V - 4`. The
+counting is an injection from (orbit minima) × `Fin k` into the darts, with
+no cycle-type machinery.
+
+- `K5_not_planar`: no simple map with 5 vertices and 20 darts is planar.
+- `K33_not_planar`: no simple bipartite map with 6 vertices and 18 darts is
+  planar.
+
+Both depend only on `propext`, `Classical.choice`, `Quot.sound`.
+
+Not yet done: the link between `Map` and Mathlib's `SimpleGraph` (so the
+theorems can be stated about `completeGraph (Fin 5)` directly), subdivisions,
+and Kuratowski's theorem.
 
 ## Build
 
